@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Analytics · Admin</title>
+<link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="logo">A</span><span>Admiral</span></div>
+    <div class="nav-label">Overview</div>
+    <nav class="nav">
+      <a href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9v9a2 2 0 0 1-2 2h-4v-6h-6v6H5a2 2 0 0 1-2-2z"/></svg>Dashboard</a>
+      <a href="analytics.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 4 5-6"/></svg>Analytics</a>
+    </nav>
+    <div class="nav-label">Manage</div>
+    <nav class="nav">
+      <a href="orders.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2l1.5 3h9L18 2M3 6h18l-2 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/></svg>Orders</a>
+      <a href="products.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/></svg>Products</a>
+      <a href="users.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M3 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/></svg>Users</a>
+    </nav>
+    <div class="nav-label">Account</div>
+    <nav class="nav"><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>Settings</a></nav>
+    <div class="sidebar-footer"><div class="avatar">AD</div><div><div style="color:#fff;font-weight:600;font-size:13px">Alex Doe</div><div style="font-size:12px">admin@admiral.io</div></div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn hamburger" onclick="AD.toggleSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <h1>Analytics</h1>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input placeholder="Search..." /></div>
+      <div class="actions"><button class="icon-btn" onclick="AD.toggleTheme()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
+    </header>
+
+    <main class="content">
+      <div class="page-header">
+        <div><h2>Analytics</h2><p>Deep-dive into store performance.</p></div>
+        <div class="filters">
+          <button class="filter-chip">7d</button>
+          <button class="filter-chip active">30d</button>
+          <button class="filter-chip">90d</button>
+          <button class="filter-chip">1y</button>
+        </div>
+      </div>
+
+      <div class="grid stats">
+        <div class="card stat"><div class="label">Sessions</div><div class="value">184,220</div><div class="delta">▲ 8.2%</div></div>
+        <div class="card stat"><div class="label">Bounce Rate</div><div class="value">34.1%</div><div class="delta down">▲ 1.2pp</div></div>
+        <div class="card stat"><div class="label">Avg. Order</div><div class="value">$64.80</div><div class="delta">▲ $3.10</div></div>
+        <div class="card stat"><div class="label">Conversion</div><div class="value">3.42%</div><div class="delta">▲ 0.4pp</div></div>
+      </div>
+
+      <section class="grid two">
+        <div class="card">
+          <div class="card-header"><h3>Sessions Over Time</h3></div>
+          <div class="chart-wrap tall"><canvas id="c-line"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Device Breakdown</h3></div>
+          <div class="chart-wrap tall"><canvas id="c-donut"></canvas></div>
+          <div class="legend">
+            <span><span class="dot" style="background:#3b82f6"></span>Desktop</span>
+            <span><span class="dot" style="background:#10b981"></span>Mobile</span>
+            <span><span class="dot" style="background:#f59e0b"></span>Tablet</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid two">
+        <div class="card">
+          <div class="card-header"><h3>Revenue by Channel</h3></div>
+          <div class="chart-wrap tall"><canvas id="c-bar"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Top Products</h3></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Product</th><th>Sold</th><th>Revenue</th></tr></thead>
+              <tbody>
+                <tr><td>Wireless Headphones</td><td>1,240</td><td class="num">$234,360</td></tr>
+                <tr><td>Smart Watch Pro</td><td>820</td><td class="num">$286,180</td></tr>
+                <tr><td>4K Monitor 27"</td><td>412</td><td class="num">$226,188</td></tr>
+                <tr><td>Mechanical Keyboard</td><td>1,015</td><td class="num">$130,935</td></tr>
+                <tr><td>Ergonomic Chair</td><td>218</td><td class="num">$86,982</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="backdrop" onclick="AD.closeSidebar()"></div>
+<script src="../js/app.js"></script>
+<script>
+  AD.registerChart(() => AD.drawLineChart(document.getElementById("c-line"), {
+    labels: ["W1","W2","W3","W4","W5","W6","W7","W8"],
+    values: [12500, 15200, 14200, 18800, 22400, 20100, 25600, 28900]
+  }));
+  AD.registerChart(() => AD.drawBarChart(document.getElementById("c-bar"), {
+    labels: ["Direct","Search","Social","Email","Ads","Referral"],
+    values: [42000, 38000, 21000, 15400, 28000, 9800]
+  }, { color: "#10b981" }));
+  AD.registerChart(() => AD.drawDonutChart(document.getElementById("c-donut"), [
+    { label: "Desktop", value: 5820, color: "#3b82f6" },
+    { label: "Mobile", value: 4210, color: "#10b981" },
+    { label: "Tablet", value: 940, color: "#f59e0b" },
+  ]));
+</script>
+</body>
+</html>

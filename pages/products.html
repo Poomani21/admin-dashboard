@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Products · Admin</title>
+<link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="logo">A</span><span>Admiral</span></div>
+    <div class="nav-label">Overview</div>
+    <nav class="nav">
+      <a href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9v9a2 2 0 0 1-2 2h-4v-6h-6v6H5a2 2 0 0 1-2-2z"/></svg>Dashboard</a>
+      <a href="analytics.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 4 5-6"/></svg>Analytics</a>
+    </nav>
+    <div class="nav-label">Manage</div>
+    <nav class="nav">
+      <a href="orders.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2l1.5 3h9L18 2M3 6h18l-2 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/></svg>Orders</a>
+      <a href="products.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/></svg>Products</a>
+      <a href="users.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M3 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/></svg>Users</a>
+    </nav>
+    <div class="nav-label">Account</div>
+    <nav class="nav"><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>Settings</a></nav>
+    <div class="sidebar-footer"><div class="avatar">AD</div><div><div style="color:#fff;font-weight:600;font-size:13px">Alex Doe</div><div style="font-size:12px">admin@admiral.io</div></div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn hamburger" onclick="AD.toggleSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <h1>Products</h1>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="prod-search" placeholder="Search products..." /></div>
+      <div class="actions"><button class="icon-btn" onclick="AD.toggleTheme()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
+    </header>
+
+    <main class="content">
+      <div class="page-header">
+        <div><h2>Products</h2><p>Catalog and inventory management.</p></div>
+        <button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Add Product</button>
+      </div>
+
+      <div class="product-grid">
+        <div class="product"><div class="thumb g2">🎧</div><div class="body"><h4>Wireless Headphones</h4><div class="price">$189.00</div><div class="stock">In stock · 240</div></div></div>
+        <div class="product"><div class="thumb g3">⌚</div><div class="body"><h4>Smart Watch Pro</h4><div class="price">$349.00</div><div class="stock">In stock · 82</div></div></div>
+        <div class="product"><div class="thumb g4">⌨️</div><div class="body"><h4>Mechanical Keyboard</h4><div class="price">$129.00</div><div class="stock">Low · 12</div></div></div>
+        <div class="product"><div class="thumb g1">🖥️</div><div class="body"><h4>4K Monitor 27"</h4><div class="price">$549.00</div><div class="stock">In stock · 46</div></div></div>
+        <div class="product"><div class="thumb g2">🪑</div><div class="body"><h4>Ergonomic Chair</h4><div class="price">$399.00</div><div class="stock">Out of stock</div></div></div>
+        <div class="product"><div class="thumb g3">🖱️</div><div class="body"><h4>Wireless Mouse</h4><div class="price">$49.00</div><div class="stock">In stock · 520</div></div></div>
+        <div class="product"><div class="thumb g4">📷</div><div class="body"><h4>4K Webcam</h4><div class="price">$129.00</div><div class="stock">In stock · 118</div></div></div>
+        <div class="product"><div class="thumb g1">🔊</div><div class="body"><h4>Studio Speakers</h4><div class="price">$279.00</div><div class="stock">In stock · 34</div></div></div>
+      </div>
+
+      <section class="card">
+        <div class="card-header"><h3>Inventory</h3></div>
+        <div class="table-wrap">
+          <table class="table" id="prod-table">
+            <thead><tr><th>SKU</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>SKU-001</td><td>Wireless Headphones</td><td>Electronics</td><td class="num">$189.00</td><td class="num">240</td><td><span class="pill success">In stock</span></td></tr>
+              <tr><td>SKU-002</td><td>Smart Watch Pro</td><td>Electronics</td><td class="num">$349.00</td><td class="num">82</td><td><span class="pill success">In stock</span></td></tr>
+              <tr><td>SKU-003</td><td>Mechanical Keyboard</td><td>Accessories</td><td class="num">$129.00</td><td class="num">12</td><td><span class="pill warning">Low</span></td></tr>
+              <tr><td>SKU-004</td><td>4K Monitor 27"</td><td>Displays</td><td class="num">$549.00</td><td class="num">46</td><td><span class="pill success">In stock</span></td></tr>
+              <tr><td>SKU-005</td><td>Ergonomic Chair</td><td>Furniture</td><td class="num">$399.00</td><td class="num">0</td><td><span class="pill danger">Out</span></td></tr>
+              <tr><td>SKU-006</td><td>Wireless Mouse</td><td>Accessories</td><td class="num">$49.00</td><td class="num">520</td><td><span class="pill success">In stock</span></td></tr>
+              <tr><td>SKU-007</td><td>4K Webcam</td><td>Electronics</td><td class="num">$129.00</td><td class="num">118</td><td><span class="pill success">In stock</span></td></tr>
+              <tr><td>SKU-008</td><td>Studio Speakers</td><td>Audio</td><td class="num">$279.00</td><td class="num">34</td><td><span class="pill success">In stock</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="backdrop" onclick="AD.closeSidebar()"></div>
+<script src="../js/app.js"></script>
+<script>AD.bindTableSearch("#prod-search", "#prod-table");</script>
+</body>
+</html>

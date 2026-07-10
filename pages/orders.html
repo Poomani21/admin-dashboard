@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Orders · Admin</title>
+<link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="logo">A</span><span>Admiral</span></div>
+    <div class="nav-label">Overview</div>
+    <nav class="nav">
+      <a href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9v9a2 2 0 0 1-2 2h-4v-6h-6v6H5a2 2 0 0 1-2-2z"/></svg>Dashboard</a>
+      <a href="analytics.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 4 5-6"/></svg>Analytics</a>
+    </nav>
+    <div class="nav-label">Manage</div>
+    <nav class="nav">
+      <a href="orders.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2l1.5 3h9L18 2M3 6h18l-2 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/></svg>Orders</a>
+      <a href="products.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>Products</a>
+      <a href="users.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M3 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/></svg>Users</a>
+    </nav>
+    <div class="nav-label">Account</div>
+    <nav class="nav">
+      <a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="avatar">AD</div>
+      <div><div style="color:#fff;font-weight:600;font-size:13px">Alex Doe</div><div style="font-size:12px">admin@admiral.io</div></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn hamburger" onclick="AD.toggleSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <h1>Orders</h1>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="order-search" placeholder="Search by order # or customer..." />
+      </div>
+      <div class="actions">
+        <button class="icon-btn" onclick="AD.toggleTheme()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page-header">
+        <div><h2>Orders</h2><p>Track, filter, and manage customer orders.</p></div>
+        <button class="btn">Export CSV</button>
+      </div>
+
+      <div class="grid stats">
+        <div class="card stat"><div class="label">Total Orders</div><div class="value">3,842</div><div class="delta">▲ 6.1%</div></div>
+        <div class="card stat"><div class="label">Revenue</div><div class="value">$248,912</div><div class="delta">▲ 12.4%</div></div>
+        <div class="card stat"><div class="label">Pending</div><div class="value">124</div><div class="delta muted">Needs review</div></div>
+        <div class="card stat"><div class="label">Refunded</div><div class="value">37</div><div class="delta down">▲ 3 today</div></div>
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <h3>All Orders</h3>
+          <div class="filters" id="order-filters">
+            <button class="filter-chip active" data-value="all">All</button>
+            <button class="filter-chip" data-value="paid">Paid</button>
+            <button class="filter-chip" data-value="pending">Pending</button>
+            <button class="filter-chip" data-value="shipped">Shipped</button>
+            <button class="filter-chip" data-value="refunded">Refunded</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="orders-table">
+            <thead><tr><th>Order #</th><th>Customer</th><th>Total</th><th data-col="status">Status</th><th>Items</th><th>Date</th></tr></thead>
+            <tbody>
+              <tr><td>#10294</td><td>Emma Martinez</td><td class="num">$189.00</td><td>Paid</td><td>2</td><td>Jul 09, 2026</td></tr>
+              <tr><td>#10293</td><td>James Lee</td><td class="num">$349.00</td><td>Pending</td><td>1</td><td>Jul 09, 2026</td></tr>
+              <tr><td>#10292</td><td>Sarah Okafor</td><td class="num">$129.00</td><td>Paid</td><td>3</td><td>Jul 08, 2026</td></tr>
+              <tr><td>#10291</td><td>Daniel Park</td><td class="num">$549.00</td><td>Shipped</td><td>1</td><td>Jul 08, 2026</td></tr>
+              <tr><td>#10290</td><td>Nadia Khan</td><td class="num">$399.00</td><td>Refunded</td><td>2</td><td>Jul 07, 2026</td></tr>
+              <tr><td>#10289</td><td>Tom Ryan</td><td class="num">$79.00</td><td>Paid</td><td>1</td><td>Jul 07, 2026</td></tr>
+              <tr><td>#10288</td><td>Lucia Bianchi</td><td class="num">$1,240.00</td><td>Shipped</td><td>4</td><td>Jul 06, 2026</td></tr>
+              <tr><td>#10287</td><td>Ravi Anand</td><td class="num">$219.00</td><td>Pending</td><td>2</td><td>Jul 06, 2026</td></tr>
+              <tr><td>#10286</td><td>Chen Mei</td><td class="num">$65.00</td><td>Paid</td><td>1</td><td>Jul 05, 2026</td></tr>
+              <tr><td>#10285</td><td>Olivia Fischer</td><td class="num">$412.00</td><td>Paid</td><td>3</td><td>Jul 05, 2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="backdrop" onclick="AD.closeSidebar()"></div>
+<script src="../js/app.js"></script>
+<script>
+  // Replace plain status text with pills
+  document.querySelectorAll("#orders-table tbody tr").forEach(tr => {
+    const cell = tr.children[3];
+    const v = cell.textContent.trim();
+    const cls = { Paid:"success", Pending:"warning", Shipped:"info", Refunded:"danger" }[v] || "";
+    cell.innerHTML = `<span class="pill ${cls}">${v}</span>`;
+  });
+  AD.bindTableSearch("#order-search", "#orders-table");
+  AD.bindFilters("#order-filters", "#orders-table", 3);
+  // Adjust filter to read pill text
+  document.querySelector("#order-filters").addEventListener("click", (e) => {
+    const chip = e.target.closest(".filter-chip"); if (!chip) return;
+    const v = chip.dataset.value;
+    document.querySelectorAll("#orders-table tbody tr").forEach(tr => {
+      const s = tr.children[3].textContent.trim().toLowerCase();
+      tr.style.display = v === "all" || s === v ? "" : "none";
+    });
+  });
+</script>
+</body>
+</html>
